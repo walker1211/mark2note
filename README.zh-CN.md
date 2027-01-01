@@ -200,6 +200,7 @@ posters:
 - `xhs.publish.visibility`：小红书页面可见性，不控制发布时机；支持 `public`（公开可见）和 `only-self`（仅自己可见）
 - `xhs.publish.schedule_at`：`mode: schedule` 时的默认定时发布时间，格式 `YYYY-MM-DD HH:MM:SS`，按 Asia/Shanghai 解析；主渲染命令可用 `--xhs-schedule-at` 单次覆盖
 - `xhs.publish.topic_generation.enabled`：`--publish-xhs` / `--prepare-xhs` 未传 `--xhs-tags` 时是否调用 AI 生成 3-6 个小红书话题，默认开启
+- 使用 Codex 时，可通过 `xhs.publish.generation_model` 和 `xhs.publish.generation_effort` 单独配置超长标题改写和缺失话题补全。省略时沿用通用 AI 设置。普通卡片排版不受影响。
 - `xhs.publish.title_generation.enabled`：`--publish-xhs` / `--prepare-xhs` 标题超过 `max_runes` 时是否调用 AI 改写标题，默认开启
 - `xhs.publish.title_generation.max_runes`：自动发布标题长度上限，默认 `20`；按小红书近似口径计数，半角英文、数字和标点约 0.5 个字符，中文等非 ASCII 字符约 1 个字符
 - `xhs.publish.chrome_args`：小红书发布浏览器使用的额外 Chrome 启动参数

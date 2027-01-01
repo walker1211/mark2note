@@ -94,6 +94,10 @@ xhs:
     # 可选：内容类型声明；与 declare_original 独立。ai_generated 会选择“笔记含 AI 合成内容”。
     original_declaration_type: ""
     allow_content_copy: false
+    # Only direct Codex calls for title rewrites and topic fallback use these settings.
+    # Omit both to inherit ai.args. Deck generation always keeps ai.args.
+    generation_model: gpt-6-luna
+    generation_effort: medium
     topic_generation:
       enabled: true
     # Only auto --publish-xhs uses this. If the Markdown title exceeds max_runes,

@@ -200,6 +200,7 @@ Key fields:
 - `xhs.publish.visibility`: Xiaohongshu page visibility, not publish timing; supports `public` and `only-self`
 - `xhs.publish.schedule_at`: default scheduled publish time for `mode: schedule`, using `YYYY-MM-DD HH:MM:SS` and parsed in Asia/Shanghai; main render commands can override it for one run with `--xhs-schedule-at`
 - `xhs.publish.topic_generation.enabled`: whether `--publish-xhs` / `--prepare-xhs` calls AI to generate 3-6 Xiaohongshu topics when `--xhs-tags` is omitted, on by default
+- Use `xhs.publish.generation_model` and `xhs.publish.generation_effort` to override direct Codex settings only for title rewrites and fallback topics. Omit both to inherit the shared AI settings. Deck generation keeps its own settings.
 - `xhs.publish.title_generation.enabled`: whether `--publish-xhs` / `--prepare-xhs` calls AI to rewrite titles that exceed `max_runes`, on by default
 - `xhs.publish.title_generation.max_runes`: auto-publish title limit, default `20`; counted with an approximate Xiaohongshu-style length, where half-width ASCII letters, digits, and punctuation count as about 0.5 characters, and non-ASCII characters count as about 1
 - `xhs.publish.chrome_args`: extra Chrome launch arguments used only by Xiaohongshu publishing

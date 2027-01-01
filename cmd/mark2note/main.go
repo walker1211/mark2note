@@ -783,14 +783,14 @@ var buildDeckJSON = func(cfg *config.Config, markdown string) (string, error) {
 
 var buildPublishTopics = func(cfg *config.Config, markdown string, title string) ([]string, error) {
 	b := ai.TopicBuilder{}
-	b.SetCommand(cfg.AI.Command, cfg.AI.Args)
+	b.SetCommand(cfg.AI.Command, ai.PublishGenerationArgs(cfg.AI.Command, cfg.AI.Args, cfg.XHS.Publish.GenerationModel, cfg.XHS.Publish.GenerationEffort))
 	b.SetRetryDelays(cfg.AI.Retry.Delays)
 	return b.BuildPublishTopics(markdown, title)
 }
 
 var buildPublishTitle = func(cfg *config.Config, markdown string, title string, maxRunes int) (string, error) {
 	b := ai.TitleBuilder{}
-	b.SetCommand(cfg.AI.Command, cfg.AI.Args)
+	b.SetCommand(cfg.AI.Command, ai.PublishGenerationArgs(cfg.AI.Command, cfg.AI.Args, cfg.XHS.Publish.GenerationModel, cfg.XHS.Publish.GenerationEffort))
 	b.SetRetryDelays(cfg.AI.Retry.Delays)
 	return b.BuildPublishTitle(markdown, title, maxRunes)
 }
