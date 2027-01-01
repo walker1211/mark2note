@@ -129,6 +129,8 @@ type XHSPublishCfg struct {
 	OriginalDeclarationType string                `yaml:"original_declaration_type"`
 	AllowContentCopy        *bool                 `yaml:"allow_content_copy"`
 	ChromeArgs              []string              `yaml:"chrome_args"`
+	GenerationModel         string                `yaml:"generation_model"`
+	GenerationEffort        string                `yaml:"generation_effort"`
 	TopicGeneration         XHSTopicGenerationCfg `yaml:"topic_generation"`
 	TitleGeneration         XHSTitleGenerationCfg `yaml:"title_generation"`
 }
@@ -409,6 +411,13 @@ func Load(configPath string) (*Config, error) {
 	}
 	if cfg.XHS.Publish.ChromeArgs == nil {
 		cfg.XHS.Publish.ChromeArgs = append([]string(nil), DefaultXHSPublishChromeArgs...)
+	}
+	cfg.XHS.Publish.GenerationModel = strings.TrimSpace(cfg.XHS.Publish.GenerationModel)
+	cfg.XHS.Publish.GenerationEffort = strings.TrimSpace(cfg.XHS.Publish.GenerationEffort)
+	switch cfg.XHS.Publish.GenerationEffort {
+	case "", "none", "minimal", "low", "medium", "high", "xhigh":
+	default:
+		return nil, fmt.Errorf("validate xhs.publish.generation_effort: unsupported effort")
 	}
 	if cfg.XHS.Publish.TopicGeneration.Enabled == nil {
 		enabled := true
